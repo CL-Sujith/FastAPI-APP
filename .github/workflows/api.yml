@@ -1,0 +1,18 @@
+name: API service CI
+
+on:
+    push:
+        branches: [develop]
+
+    workflow_dispatch:
+
+jobs:
+    build:
+        name: Run Pre-commit and Python Unit Tests
+        runs-on: ubuntu-latest
+        steps:
+            - name: Run Pre-commit
+              run: |
+                pre-commit install
+                git ls-files | xwargs pre-commit run --files
+              working-directory: services/api
